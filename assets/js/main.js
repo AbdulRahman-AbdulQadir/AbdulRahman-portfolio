@@ -75,12 +75,7 @@ const projects = [
     description:
       "A Django-based home maintenance request management system with customer and staff functionality.",
     href: "projects/homefix.html",
-    thumb: createProjectImage(
-      "HomeFix",
-      "Home Maintenance Request Management",
-      "#9333ea",
-      "#6d28d9"
-    ),
+    thumb: "assets/images/homefix-staff-dashboard.png",
     technologies: ["Python", "Django", "PostgreSQL", "Tailwind CSS"]
   },
 
