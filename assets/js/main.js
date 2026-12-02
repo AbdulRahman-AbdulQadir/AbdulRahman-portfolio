@@ -75,6 +75,7 @@ const projects = [
     description:
       "A Django-based home maintenance request management system with customer and staff functionality.",
     href: "projects/homefix.html",
+    demo: "https://homefix-t8km.onrender.com",
     thumb: "assets/images/homefix-staff-dashboard.png",
     technologies: ["Python", "Django", "PostgreSQL", "Tailwind CSS"]
   },
@@ -87,6 +88,7 @@ const projects = [
     description:
       "A collaborative school management application for students, teachers, parents, and administrators.",
     href: "projects/school-management.html",
+    demo: "https://abdulrahman361.pythonanywhere.com",
     thumb: "assets/images/home_page.jpg",
     technologies: ["Python", "Django", "JavaScript", "Tailwind CSS"]
   },
@@ -115,10 +117,7 @@ const renderProjects = () => {
   if (!projectsGrid) return;
 
   projectsGrid.innerHTML = projects.map(project => `
-    <a
-      class="project-card reveal"
-      href="${project.href}"
-      aria-label="View ${project.title} project details">
+    <article class="project-card reveal">
 
       <div class="project-thumb">
         <img
@@ -148,12 +147,29 @@ const renderProjects = () => {
           ).join("")}
         </div>
 
-        <span class="project-cta">
-          View ${project.label} →
-        </span>
+        <div class="project-actions">
+
+          <a
+            class="project-cta"
+            href="${project.href}">
+            View Project Details →
+          </a>
+
+          ${project.demo
+            ? `<a
+                class="project-demo"
+                href="${project.demo}"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Open ${project.title} live demo in a new tab">
+                View Live Demo ↗
+              </a>`
+            : ""}
+
+        </div>
 
       </div>
-    </a>
+    </article>
   `).join("");
 };
 
